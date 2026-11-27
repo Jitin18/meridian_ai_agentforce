@@ -1,0 +1,20 @@
+# Local enterprise services for Meridian AI. (Docker was not available in the authoring environment;
+# this file is provided for convenience and has not been run. The services were verified with uvicorn/pytest.)
+services:
+  erp-simulator:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes: [".:/app"]
+    environment:
+      MERIDIAN_API_KEY: ${MERIDIAN_API_KEY:?set MERIDIAN_API_KEY (see .env.example)}
+      MERIDIAN_ERP_DB: /app/services/.data/erp.db
+    command: sh -c "pip install -q -r services/requirements.txt && uvicorn erp_simulator.app:app --app-dir services --host 0.0.0.0 --port 8001"
+    ports: ["8001:8001"]
+  optimization-engine:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes: [".:/app"]
+    environment:
+      MERIDIAN_API_KEY: ${MERIDIAN_API_KEY:?set MERIDIAN_API_KEY (see .env.example)}
+    command: sh -c "pip install -q -r services/requirements.txt && uvicorn optimization_engine.app:app --app-dir services --host 0.0.0.0 --port 8002"
+    ports: ["8002:8002"]

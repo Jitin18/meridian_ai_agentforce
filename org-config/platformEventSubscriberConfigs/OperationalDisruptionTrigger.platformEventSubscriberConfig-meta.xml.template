@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PlatformEventSubscriberConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <batchSize>200</batchSize>
+    <masterLabel>OperationalDisruptionTriggerConfig</masterLabel>
+    <platformEventConsumer>OperationalDisruptionTrigger</platformEventConsumer>
+    <user>REPLACE_WITH_INTEGRATION_USERNAME</user>
+</PlatformEventSubscriberConfig>

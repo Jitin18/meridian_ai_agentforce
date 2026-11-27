@@ -1,0 +1,123 @@
+<template>
+    <template lwc:if={error}>
+        <div class="slds-notify slds-notify_alert slds-alert_error">{error}</div>
+    </template>
+    <template lwc:if={incident}>
+        <lightning-card>
+            <div slot="title" class="hdr">
+                <span class={severityClass}>{incident.Severity__c}</span>
+                <span class="hdr-title">{incident.Name} · {incident.Incident_Type__c}</span>
+                <span class="hdr-sub">{stageLabel}</span>
+            </div>
+            <div class="slds-p-horizontal_medium kpis">
+                <div class="kpi"><div class="kpi-l">Order</div><div class="kpi-v">{incident.ERP_Order_Id__c}</div></div>
+                <div class="kpi"><div class="kpi-l">Customer</div><div class="kpi-v">{customerName}</div></div>
+                <div class="kpi"><div class="kpi-l">Shortfall</div><div class="kpi-v">{incident.Shortfall_Qty__c} units</div></div>
+                <div class="kpi"><div class="kpi-l">Revenue at risk</div><div class="kpi-v">{revenueAtRisk}</div></div>
+                <div class="kpi"><div class="kpi-l">Supply</div><div class="kpi-v">{incident.Purchase_Order_Id__c}: {incident.Expected_Date__c} → {incident.Revised_Date__c}</div></div>
+                <div class="kpi"><div class="kpi-l">Replans</div><div class="kpi-v">{incident.Replan_Count__c}</div></div>
+            </div>
+            <template lwc:if={incident.Last_Error__c}>
+                <div class="slds-p-horizontal_medium slds-p-top_small banner">{incident.Last_Error__c}</div>
+            </template>
+            <template lwc:if={incident.Resolution_Summary__c}>
+                <div class="slds-p-horizontal_medium slds-p-top_small resolved">{incident.Resolution_Summary__c}</div>
+            </template>
+        </lightning-card>
+
+        <lightning-card title="Multi-agent execution timeline" icon-name="utility:flow">
+            <ul class="timeline slds-p-horizontal_medium">
+                <template for:each={timeline} for:item="t">
+                    <li key={t.Id} class="tl-item">
+                        <lightning-icon icon-name={t.icon} size="x-small" class="tl-icon"></lightning-icon>
+                        <div class="tl-body">
+                            <div class="tl-head"><strong>{t.Agent_Type__c}</strong><span class={t.pill}>{t.Task_Status__c}</span></div>
+                            <div class="tl-sum">{t.Summary__c}</div>
+                            <div class="tl-meta">{t.meta}</div>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </lightning-card>
+
+        <template lwc:if={hasPlan}>
+            <lightning-card title="Recovery strategy comparison" icon-name="utility:strategy">
+                <div class="slds-p-horizontal_medium">
+                    <p class="muted">Ranked by the deterministic engine ({plan.Engine_Version__c}). Infeasible options are shown with the hard constraint they violate.</p>
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer strat">
+                        <thead><tr><th>Rank</th><th>Strategy</th><th>Cost</th><th>ETA</th><th>Delay</th><th>Margin</th><th>Risk</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <template for:each={options} for:item="o">
+                                <tr key={o.Id} class={o.rowClass}>
+                                    <td>{o.rank}</td>
+                                    <td><div class="code">{o.Strategy_Code__c}</div><div class="muted">{o.Rationale__c}</div></td>
+                                    <td>{o.cost}</td><td>{o.ETA__c}</td><td>{o.Delay_Days__c}d</td><td>{o.margin}</td><td>{o.Risk_Level__c}</td>
+                                    <td>{o.feasibleLabel}<div class="viol">{o.violations}</div></td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </lightning-card>
+
+            <lightning-card title="Approval center" icon-name="utility:approval">
+                <div class="slds-p-horizontal_medium">
+                    <div class="kpis">
+                        <div class="kpi"><div class="kpi-l">Plan</div><div class="kpi-v">{plan.Name} v{plan.Plan_Version__c} · {plan.Strategy_Code__c}</div></div>
+                        <div class="kpi"><div class="kpi-l">Recovery cost</div><div class="kpi-v">{planCost}</div></div>
+                        <div class="kpi"><div class="kpi-l">Margin</div><div class="kpi-v">{plan.Original_Margin_Pct__c}% → {plan.Revised_Margin_Pct__c}%</div></div>
+                        <div class="kpi"><div class="kpi-l">Delivery</div><div class="kpi-v">{plan.Estimated_Delivery_Date__c} ({plan.Delay_Days__c}d delay)</div></div>
+                        <div class="kpi"><div class="kpi-l">Tier</div><div class="kpi-v">{plan.Approval_Tier__c} · {plan.Approval_Status__c}</div></div>
+                        <div class="kpi"><div class="kpi-l">Plan hash</div><div class="kpi-v code">{planHashShort}…</div></div>
+                    </div>
+                    <p class="muted">Approval reasons: {plan.Approval_Reasons__c} · Finance verified: {plan.Finance_Verified__c} · Compliance: {plan.Compliance_Status__c}</p>
+                    <ul class="findings">
+                        <template for:each={complianceFindings} for:item="f">
+                            <li key={f.key}><lightning-icon icon-name={f.icon} variant={f.variant} size="xx-small"></lightning-icon>
+                                <span class="code">{f.rule}</span> {f.name}: {f.detail}</li>
+                        </template>
+                    </ul>
+                    <template lwc:if={awaitingApproval}>
+                        <template lwc:if={canApprove}>
+                            <lightning-textarea label="Comments (required to reject or request changes)" value={comments} onchange={handleComments} max-length="4000"></lightning-textarea>
+                            <div class="actions">
+                                <lightning-button variant="brand" label="Approve this version" onclick={approve} disabled={busy}></lightning-button>
+                                <lightning-button label="Request changes" onclick={requestChanges} disabled={busy}></lightning-button>
+                                <lightning-button variant="destructive-text" label="Reject" onclick={reject} disabled={busy}></lightning-button>
+                            </div>
+                        </template>
+                        <template lwc:else>
+                            <p class="banner">Awaiting {plan.Approval_Tier__c}-tier approval. You do not hold the required permission.</p>
+                        </template>
+                    </template>
+                    <template for:each={approvals} for:item="a">
+                        <div key={a.Id} class="appr"><strong>{a.Decision__c}</strong> by {a.who} on {a.Recovery_Plan__r.Name} v{a.Plan_Version__c} ({a.Approval_Tier__c}) · valid {a.Valid__c}<div class="muted">{a.Comments__c}</div></div>
+                    </template>
+                </div>
+            </lightning-card>
+
+            <lightning-card title="Controlled execution" icon-name="utility:play">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <thead><tr><th>#</th><th>Action</th><th>Status</th><th>Attempts</th><th>Reference</th><th>Detail</th></tr></thead>
+                    <tbody>
+                        <template for:each={logs} for:item="l">
+                            <tr key={l.Id}>
+                                <td>{l.Sequence__c}</td><td>{l.Action_Type__c}</td><td><span class={l.pill}>{l.Execution_Status__c}</span></td>
+                                <td>{l.Attempt_Count__c}</td><td class="code">{l.External_Reference__c}</td>
+                                <td>{l.Response_Summary__c} {l.Error_Code__c}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </lightning-card>
+        </template>
+
+        <lightning-card title="Audit trail" icon-name="utility:record_lookup">
+            <ul class="slds-p-horizontal_medium audit">
+                <template for:each={audits} for:item="a">
+                    <li key={a.Id}><span class="code">{a.Category__c}</span> <strong>{a.Action__c}</strong> — {a.Message__c} <span class="muted">({a.Actor__c})</span></li>
+                </template>
+            </ul>
+        </lightning-card>
+    </template>
+</template>

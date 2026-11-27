@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Tier__c</fullName>
+    <label>Approval Tier</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AUTO</fullName>
+                <default>false</default>
+                <label>AUTO</label>
+            </value>
+            <value>
+                <fullName>MANAGER</fullName>
+                <default>false</default>
+                <label>MANAGER</label>
+            </value>
+            <value>
+                <fullName>DIRECTOR</fullName>
+                <default>false</default>
+                <label>DIRECTOR</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

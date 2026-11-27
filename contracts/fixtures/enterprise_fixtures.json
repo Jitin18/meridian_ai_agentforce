@@ -1,0 +1,487 @@
+{
+ "ERROR 422 INSUFFICIENT_ATP": {
+  "error": {
+   "code": "INSUFFICIENT_ATP",
+   "message": "requested 500 but only 200 available at WH-RNO",
+   "retryable": false
+  }
+ },
+ "GET /v1/inventory/atp?product_id=PROD-301": {
+  "data_provenance": {
+   "as_of": "<volatile>",
+   "simulated": true,
+   "system": "ERP-SIM"
+  },
+  "formula": "atp = max(0, on_hand - reserved - safety_stock)",
+  "positions": [
+   {
+    "atp": 2000,
+    "on_hand": 2500,
+    "reserved": 0,
+    "safety_stock": 500,
+    "warehouse_id": "WH-ATL"
+   },
+   {
+    "atp": 0,
+    "on_hand": 0,
+    "reserved": 0,
+    "safety_stock": 0,
+    "warehouse_id": "WH-CHI"
+   },
+   {
+    "atp": 5000,
+    "on_hand": 6500,
+    "reserved": 1500,
+    "safety_stock": 0,
+    "warehouse_id": "WH-MEM"
+   },
+   {
+    "atp": 200,
+    "on_hand": 4000,
+    "reserved": 3800,
+    "safety_stock": 0,
+    "warehouse_id": "WH-RNO"
+   }
+  ],
+  "product_id": "PROD-301"
+ },
+ "GET /v1/logistics/quotes?to_warehouse_id=WH-DAL": {
+  "data_provenance": {
+   "as_of": "<volatile>",
+   "simulated": true,
+   "system": "ERP-SIM"
+  },
+  "quotes": [
+   {
+    "capacity_units": 8000,
+    "carrier": "Peachline Logistics",
+    "cost_per_unit": 0.55,
+    "fixed_cost": 650.0,
+    "from_warehouse_id": "WH-ATL",
+    "mode": "LTL",
+    "on_time_rate": 0.95,
+    "to_warehouse_id": "WH-DAL",
+    "transit_days": 2
+   },
+   {
+    "capacity_units": 12000,
+    "carrier": "Delta Freightways",
+    "cost_per_unit": 0.45,
+    "fixed_cost": 600.0,
+    "from_warehouse_id": "WH-MEM",
+    "mode": "LTL",
+    "on_time_rate": 0.97,
+    "to_warehouse_id": "WH-DAL",
+    "transit_days": 2
+   },
+   {
+    "capacity_units": 20000,
+    "carrier": "Sierra Express",
+    "cost_per_unit": 0.8,
+    "fixed_cost": 900.0,
+    "from_warehouse_id": "WH-RNO",
+    "mode": "FTL",
+    "on_time_rate": 0.92,
+    "to_warehouse_id": "WH-DAL",
+    "transit_days": 3
+   }
+  ],
+  "to_warehouse_id": "WH-DAL"
+ },
+ "GET /v1/purchase-orders/PO-10082/impacted-orders": {
+  "data_provenance": {
+   "as_of": "<volatile>",
+   "simulated": true,
+   "system": "ERP-SIM"
+  },
+  "impacted_orders": [
+   {
+    "allocated_qty": 42000,
+    "component_id": "COMP-301",
+    "customer_id": "CUST-HARBOR",
+    "dependent_qty": 8000,
+    "need_by_date": "2026-12-18",
+    "order_id": "ORD-1001",
+    "ordered_qty": 50000,
+    "product_id": "PROD-301",
+    "production_lead_days": 2,
+    "ship_from_warehouse_id": "WH-DAL",
+    "unit_price": 5.0,
+    "unit_standard_cost": 3.6
+   }
+  ],
+  "purchase_order": {
+   "allocated_order_id": "ORD-1001",
+   "component_id": "COMP-301",
+   "created_at": "<volatile>",
+   "deliver_to_warehouse_id": "WH-DAL",
+   "expected_delivery_date": "2026-12-15",
+   "expedite": 0,
+   "idempotency_key": null,
+   "po_id": "PO-10082",
+   "quantity": 8000,
+   "reference": null,
+   "revised_delivery_date": "2026-12-22",
+   "status": "DELAYED",
+   "supplier_id": "SUP-204",
+   "unit_price": 1.2
+  }
+ },
+ "GET /v1/suppliers/alternates?component_id=COMP-301": {
+  "component_id": "COMP-301",
+  "data_provenance": {
+   "as_of": "<volatile>",
+   "simulated": true,
+   "system": "ERP-SIM"
+  },
+  "offers": [
+   {
+    "approved_vendor": true,
+    "baseline_unit_price": 1.2,
+    "contract_id": "CTR-122-A",
+    "contract_status": "EXPIRED",
+    "contract_valid_until": "2026-10-31",
+    "expedite_fee": 750.0,
+    "lead_time_days": 6,
+    "max_qty": 15000,
+    "reliability_score": 0.89,
+    "supplier_id": "SUP-122",
+    "supplier_name": "Granite Industrial Supply",
+    "unit_price": 1.5
+   },
+   {
+    "approved_vendor": true,
+    "baseline_unit_price": 1.2,
+    "contract_id": "CTR-311-A",
+    "contract_status": "ACTIVE",
+    "contract_valid_until": "2027-06-30",
+    "expedite_fee": 1500.0,
+    "lead_time_days": 5,
+    "max_qty": 20000,
+    "reliability_score": 0.94,
+    "supplier_id": "SUP-311",
+    "supplier_name": "Ridgeway Alloys Inc",
+    "unit_price": 2.35
+   },
+   {
+    "approved_vendor": false,
+    "baseline_unit_price": 1.2,
+    "contract_id": "CTR-418-P",
+    "contract_status": "PENDING_QUALIFICATION",
+    "contract_valid_until": "2027-10-31",
+    "expedite_fee": 900.0,
+    "lead_time_days": 4,
+    "max_qty": 30000,
+    "reliability_score": 0.97,
+    "supplier_id": "SUP-418",
+    "supplier_name": "Coastal Fabrication Co",
+    "unit_price": 1.38
+   }
+  ]
+ },
+ "POST /v1/inventory/transfers": {
+  "data_provenance": {
+   "as_of": "<volatile>",
+   "simulated": true,
+   "system": "ERP-SIM"
+  },
+  "transfer": {
+   "cancelled_at": null,
+   "created_at": "<volatile>",
+   "from_warehouse_id": "WH-MEM",
+   "idempotency_key": "fixture-t",
+   "product_id": "PROD-301",
+   "quantity": 5000,
+   "reference": "X",
+   "status": "CONFIRMED",
+   "to_warehouse_id": "WH-DAL",
+   "transfer_id": "<volatile>"
+  }
+ },
+ "POST /v1/purchase-orders": {
+  "data_provenance": {
+   "as_of": "<volatile>",
+   "simulated": true,
+   "system": "ERP-SIM"
+  },
+  "purchase_order": {
+   "allocated_order_id": null,
+   "component_id": "COMP-301",
+   "created_at": "<volatile>",
+   "deliver_to_warehouse_id": "WH-DAL",
+   "expected_delivery_date": null,
+   "expedite": 1,
+   "idempotency_key": "fixture-p",
+   "po_id": "<volatile>",
+   "quantity": 3000,
+   "reference": "X",
+   "revised_delivery_date": null,
+   "status": "SUBMITTED",
+   "supplier_id": "SUP-311",
+   "unit_price": 2.35
+  }
+ },
+ "POST /v1/strategies/evaluate": {
+  "engine_version": "1.0.0",
+  "feasible_count": 2,
+  "incident_id": "INC-TEST-0001",
+  "input_hash": "808df6c6a3e8abcd0c6746c2bea5113002e94e5ee5b5801cdc9ce2325995302c",
+  "objective_function": "score = recovery_cost + sla_penalty_per_day*delay_days + (1-p_success)*revenue_at_risk*risk_tolerance; ties: eta_date, strategy_code",
+  "recommended_strategy_code": "HYBRID_WH-MEM_SUP-311",
+  "strategies": [
+   {
+    "actions": [
+     {
+      "action_type": "TRANSFER_INVENTORY",
+      "params": {
+       "from_warehouse_id": "WH-MEM",
+       "product_id": "PROD-301",
+       "quantity": 5000,
+       "to_warehouse_id": "WH-DAL"
+      },
+      "seq": 1
+     },
+     {
+      "action_type": "CREATE_PURCHASE_ORDER",
+      "params": {
+       "component_id": "COMP-301",
+       "deliver_to_warehouse_id": "WH-DAL",
+       "expedite": true,
+       "quantity": 3000,
+       "supplier_id": "SUP-311"
+      },
+      "seq": 2
+     }
+    ],
+    "cost_breakdown": [
+     {
+      "amount": 2850.0,
+      "formula": "5000 x 0.45 + fixed 600.00",
+      "label": "Freight WH-MEM->WH-DAL",
+      "source": "TMS lane WH-MEM->WH-DAL (Delta Freightways)"
+     },
+     {
+      "amount": 4950.0,
+      "formula": "(2.35 - 1.20) x 3000 + expedite 1500.00",
+      "label": "Procurement premium SUP-311",
+      "source": "SRM offer SUP-311/COMP-301"
+     }
+    ],
+    "delay_days": 0,
+    "eta_date": "2026-12-15",
+    "expected_sla_penalty": 0.0,
+    "feasible": true,
+    "objective_score": 9564.0,
+    "original_margin_pct": 28.0,
+    "p_success": 0.9118,
+    "rank": 1,
+    "rationale": "Transfer 5000 units from WH-MEM; buy remaining 3000 from SUP-311.",
+    "recovery_cost": 7800.0,
+    "requires_supplier_substitution": true,
+    "revised_margin_pct": 24.88,
+    "risk_level": "LOW",
+    "risk_pct": 8.82,
+    "strategy_code": "HYBRID_WH-MEM_SUP-311",
+    "strategy_type": "HYBRID",
+    "violations": []
+   },
+   {
+    "actions": [
+     {
+      "action_type": "CREATE_PURCHASE_ORDER",
+      "params": {
+       "component_id": "COMP-301",
+       "deliver_to_warehouse_id": "WH-DAL",
+       "expedite": true,
+       "quantity": 8000,
+       "supplier_id": "SUP-311"
+      },
+      "seq": 1
+     }
+    ],
+    "cost_breakdown": [
+     {
+      "amount": 10700.0,
+      "formula": "(2.35 - 1.20) x 8000 + expedite 1500.00",
+      "label": "Procurement premium SUP-311",
+      "source": "SRM offer SUP-311/COMP-301"
+     }
+    ],
+    "delay_days": 0,
+    "eta_date": "2026-12-15",
+    "expected_sla_penalty": 0.0,
+    "feasible": true,
+    "objective_score": 11900.0,
+    "original_margin_pct": 28.0,
+    "p_success": 0.94,
+    "rank": 2,
+    "rationale": "Buy 8000 units of COMP-301 from SUP-311.",
+    "recovery_cost": 10700.0,
+    "requires_supplier_substitution": true,
+    "revised_margin_pct": 23.72,
+    "risk_level": "LOW",
+    "risk_pct": 6.0,
+    "strategy_code": "ALT_SUP-311",
+    "strategy_type": "ALT_SUPPLIER",
+    "violations": []
+   },
+   {
+    "actions": [],
+    "cost_breakdown": [],
+    "delay_days": 0,
+    "eta_date": "2026-12-08",
+    "expected_sla_penalty": 0.0,
+    "feasible": false,
+    "objective_score": 0.0,
+    "original_margin_pct": 28.0,
+    "p_success": 1.0,
+    "rank": null,
+    "rationale": "All transfer sources together hold 7200 of 8000 units needed.",
+    "recovery_cost": 0.0,
+    "requires_supplier_substitution": false,
+    "revised_margin_pct": 28.0,
+    "risk_level": "LOW",
+    "risk_pct": 0.0,
+    "strategy_code": "TRANSFER_ALL_SOURCES",
+    "strategy_type": "TRANSFER",
+    "violations": [
+     "INSUFFICIENT_COVERAGE"
+    ]
+   },
+   {
+    "actions": [
+     {
+      "action_type": "CREATE_PURCHASE_ORDER",
+      "params": {
+       "component_id": "COMP-301",
+       "deliver_to_warehouse_id": "WH-DAL",
+       "expedite": true,
+       "quantity": 8000,
+       "supplier_id": "SUP-418"
+      },
+      "seq": 1
+     }
+    ],
+    "cost_breakdown": [
+     {
+      "amount": 2340.0,
+      "formula": "(1.38 - 1.20) x 8000 + expedite 900.00",
+      "label": "Procurement premium SUP-418",
+      "source": "SRM offer SUP-418/COMP-301"
+     }
+    ],
+    "delay_days": 0,
+    "eta_date": "2026-12-14",
+    "expected_sla_penalty": 0.0,
+    "feasible": false,
+    "objective_score": 2940.0,
+    "original_margin_pct": 28.0,
+    "p_success": 0.97,
+    "rank": null,
+    "rationale": "Buy 8000 units of COMP-301 from SUP-418.",
+    "recovery_cost": 2340.0,
+    "requires_supplier_substitution": true,
+    "revised_margin_pct": 27.06,
+    "risk_level": "LOW",
+    "risk_pct": 3.0,
+    "strategy_code": "ALT_SUP-418",
+    "strategy_type": "ALT_SUPPLIER",
+    "violations": [
+     "CONTRACT_INVALID",
+     "UNAPPROVED_SUPPLIER"
+    ]
+   },
+   {
+    "actions": [
+     {
+      "action_type": "CREATE_PURCHASE_ORDER",
+      "params": {
+       "component_id": "COMP-301",
+       "deliver_to_warehouse_id": "WH-DAL",
+       "expedite": true,
+       "quantity": 8000,
+       "supplier_id": "SUP-122"
+      },
+      "seq": 1
+     }
+    ],
+    "cost_breakdown": [
+     {
+      "amount": 3150.0,
+      "formula": "(1.50 - 1.20) x 8000 + expedite 750.00",
+      "label": "Procurement premium SUP-122",
+      "source": "SRM offer SUP-122/COMP-301"
+     }
+    ],
+    "delay_days": 0,
+    "eta_date": "2026-12-16",
+    "expected_sla_penalty": 0.0,
+    "feasible": false,
+    "objective_score": 5350.0,
+    "original_margin_pct": 28.0,
+    "p_success": 0.89,
+    "rank": null,
+    "rationale": "Buy 8000 units of COMP-301 from SUP-122.",
+    "recovery_cost": 3150.0,
+    "requires_supplier_substitution": true,
+    "revised_margin_pct": 26.74,
+    "risk_level": "MEDIUM",
+    "risk_pct": 11.0,
+    "strategy_code": "ALT_SUP-122",
+    "strategy_type": "ALT_SUPPLIER",
+    "violations": [
+     "CONTRACT_INVALID"
+    ]
+   },
+   {
+    "actions": [
+     {
+      "action_type": "ACCEPT_DELAY",
+      "params": {
+       "po_id": "PO-10082",
+       "revised_available_date": "2026-12-22"
+      },
+      "seq": 1
+     }
+    ],
+    "cost_breakdown": [],
+    "delay_days": 6,
+    "eta_date": "2026-12-24",
+    "expected_sla_penalty": 15000.0,
+    "feasible": false,
+    "objective_score": 16800.0,
+    "original_margin_pct": 28.0,
+    "p_success": 0.91,
+    "rank": null,
+    "rationale": "Keep PO-10082; material available 2026-12-22 + 2d production.",
+    "recovery_cost": 0.0,
+    "requires_supplier_substitution": false,
+    "revised_margin_pct": 28.0,
+    "risk_level": "LOW",
+    "risk_pct": 9.0,
+    "strategy_code": "WAIT_SUP-204",
+    "strategy_type": "WAIT",
+    "violations": [
+     "SLA_BREACH"
+    ]
+   }
+  ]
+ },
+ "_engine_request_required_keys": [
+  "component_id",
+  "constraints",
+  "delayed_supply",
+  "destination_warehouse_id",
+  "evaluation_date",
+  "financials",
+  "incident_id",
+  "need_by_date",
+  "product_id",
+  "shortfall_qty"
+ ],
+ "_meta": {
+  "generator": "contracts/generate_fixtures.py",
+  "scenario": "SUPPLIER_DELAY PO-10082 -> ORD-1001",
+  "simulated": true
+ }
+}

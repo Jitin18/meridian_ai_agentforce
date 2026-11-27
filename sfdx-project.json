@@ -1,0 +1,10 @@
+{
+  "packageDirectories": [
+    { "path": "force-app", "default": true },
+    { "path": "agentforce" }
+  ],
+  "name": "meridian-ai",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "65.0"
+}

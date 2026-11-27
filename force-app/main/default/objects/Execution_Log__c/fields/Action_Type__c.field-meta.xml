@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Action_Type__c</fullName>
+    <label>Action Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>TRANSFER_INVENTORY</fullName>
+                <default>false</default>
+                <label>TRANSFER_INVENTORY</label>
+            </value>
+            <value>
+                <fullName>CREATE_PURCHASE_ORDER</fullName>
+                <default>false</default>
+                <label>CREATE_PURCHASE_ORDER</label>
+            </value>
+            <value>
+                <fullName>CREATE_CASE</fullName>
+                <default>false</default>
+                <label>CREATE_CASE</label>
+            </value>
+            <value>
+                <fullName>ACCEPT_DELAY</fullName>
+                <default>false</default>
+                <label>ACCEPT_DELAY</label>
+            </value>
+            <value>
+                <fullName>CANCEL_TRANSFER</fullName>
+                <default>false</default>
+                <label>CANCEL_TRANSFER</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

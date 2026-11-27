@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Incident_Type__c</fullName>
+    <label>Incident Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SUPPLIER_DELAY</fullName>
+                <default>false</default>
+                <label>SUPPLIER_DELAY</label>
+            </value>
+            <value>
+                <fullName>INVENTORY_SHORTAGE</fullName>
+                <default>false</default>
+                <label>INVENTORY_SHORTAGE</label>
+            </value>
+            <value>
+                <fullName>SLA_RISK</fullName>
+                <default>false</default>
+                <label>SLA_RISK</label>
+            </value>
+            <value>
+                <fullName>PRICE_CHANGE</fullName>
+                <default>false</default>
+                <label>PRICE_CHANGE</label>
+            </value>
+            <value>
+                <fullName>API_FAILURE</fullName>
+                <default>false</default>
+                <label>API_FAILURE</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

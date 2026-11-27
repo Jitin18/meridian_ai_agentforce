@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <fullName>Min_Revised_Margin_Pct__c</fullName>
+    <label>Min Revised Margin Pct</label>
+    <precision>5</precision>
+    <scale>2</scale>
+    <type>Number</type>
+</CustomField>

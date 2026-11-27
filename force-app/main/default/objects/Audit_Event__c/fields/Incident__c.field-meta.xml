@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deleteConstraint>Restrict</deleteConstraint>
+    <fullName>Incident__c</fullName>
+    <label>Incident</label>
+    <referenceTo>Recovery_Incident__c</referenceTo>
+    <relationshipLabel>Audit Events</relationshipLabel>
+    <relationshipName>Audit_Events</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

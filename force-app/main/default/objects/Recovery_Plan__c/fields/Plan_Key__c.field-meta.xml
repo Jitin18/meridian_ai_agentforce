@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseSensitive>true</caseSensitive>
+    <externalId>true</externalId>
+    <fullName>Plan_Key__c</fullName>
+    <label>Plan Key</label>
+    <length>120</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

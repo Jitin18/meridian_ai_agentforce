@@ -1,0 +1,741 @@
+{
+  "meta": {
+    "company": "Calloway Housewares (fictional)",
+    "seed": 20261204,
+    "simulated": true,
+    "generator": "demo/seed-data/generate_seed.py",
+    "currency": "USD"
+  },
+  "warehouses": [
+    {
+      "warehouse_id": "WH-DAL",
+      "name": "Dallas Distribution Center",
+      "region": "SOUTH-CENTRAL"
+    },
+    {
+      "warehouse_id": "WH-MEM",
+      "name": "Memphis Fulfillment Hub",
+      "region": "SOUTH-EAST"
+    },
+    {
+      "warehouse_id": "WH-ATL",
+      "name": "Atlanta Regional Warehouse",
+      "region": "SOUTH-EAST"
+    },
+    {
+      "warehouse_id": "WH-RNO",
+      "name": "Reno Western Hub",
+      "region": "WEST"
+    },
+    {
+      "warehouse_id": "WH-CHI",
+      "name": "Chicago Midwest Hub",
+      "region": "MIDWEST"
+    }
+  ],
+  "products": [
+    {
+      "product_id": "PROD-301",
+      "name": "Aluminum Cookware Set 10pc",
+      "component_id": "COMP-301",
+      "list_price": 5.0,
+      "standard_cost": 3.6,
+      "production_lead_days": 2
+    },
+    {
+      "product_id": "PROD-302",
+      "name": "Nonstick Fry Pan 12in",
+      "component_id": "COMP-302",
+      "list_price": 8.5,
+      "standard_cost": 5.95,
+      "production_lead_days": 2
+    },
+    {
+      "product_id": "PROD-303",
+      "name": "Stainless Stock Pot 8qt",
+      "component_id": "COMP-303",
+      "list_price": 12.0,
+      "standard_cost": 8.1,
+      "production_lead_days": 3
+    },
+    {
+      "product_id": "PROD-304",
+      "name": "Ceramic Bakeware Set",
+      "component_id": "COMP-304",
+      "list_price": 9.75,
+      "standard_cost": 6.8,
+      "production_lead_days": 2
+    },
+    {
+      "product_id": "PROD-305",
+      "name": "Cast Iron Skillet 10in",
+      "component_id": "COMP-305",
+      "list_price": 14.25,
+      "standard_cost": 9.4,
+      "production_lead_days": 4
+    }
+  ],
+  "components": [
+    {
+      "component_id": "COMP-301",
+      "name": "Anodized aluminum blank 10pc kit",
+      "standard_unit_price": 1.2,
+      "primary_supplier_id": "SUP-204"
+    },
+    {
+      "component_id": "COMP-302",
+      "name": "PTFE-coated pan blank",
+      "standard_unit_price": 2.1,
+      "primary_supplier_id": "SUP-115"
+    },
+    {
+      "component_id": "COMP-303",
+      "name": "18/10 stainless drawn shell",
+      "standard_unit_price": 3.4,
+      "primary_supplier_id": "SUP-311"
+    },
+    {
+      "component_id": "COMP-304",
+      "name": "Glazed ceramic body",
+      "standard_unit_price": 2.75,
+      "primary_supplier_id": "SUP-509"
+    },
+    {
+      "component_id": "COMP-305",
+      "name": "Cast iron casting",
+      "standard_unit_price": 4.05,
+      "primary_supplier_id": "SUP-115"
+    }
+  ],
+  "suppliers": [
+    {
+      "supplier_id": "SUP-204",
+      "name": "Apex Metals Ltd",
+      "approved_vendor": true,
+      "reliability_score": 0.91
+    },
+    {
+      "supplier_id": "SUP-311",
+      "name": "Ridgeway Alloys Inc",
+      "approved_vendor": true,
+      "reliability_score": 0.94
+    },
+    {
+      "supplier_id": "SUP-418",
+      "name": "Coastal Fabrication Co",
+      "approved_vendor": false,
+      "reliability_score": 0.97
+    },
+    {
+      "supplier_id": "SUP-122",
+      "name": "Granite Industrial Supply",
+      "approved_vendor": true,
+      "reliability_score": 0.89
+    },
+    {
+      "supplier_id": "SUP-115",
+      "name": "Lakeshore Castings",
+      "approved_vendor": true,
+      "reliability_score": 0.93
+    },
+    {
+      "supplier_id": "SUP-509",
+      "name": "Sunbelt Ceramics",
+      "approved_vendor": true,
+      "reliability_score": 0.9
+    }
+  ],
+  "contracts": [
+    {
+      "contract_id": "CTR-204-A",
+      "supplier_id": "SUP-204",
+      "valid_from": "2026-01-01",
+      "valid_until": "2027-12-31",
+      "status": "ACTIVE"
+    },
+    {
+      "contract_id": "CTR-311-A",
+      "supplier_id": "SUP-311",
+      "valid_from": "2026-03-01",
+      "valid_until": "2027-06-30",
+      "status": "ACTIVE"
+    },
+    {
+      "contract_id": "CTR-418-P",
+      "supplier_id": "SUP-418",
+      "valid_from": "2026-11-01",
+      "valid_until": "2027-10-31",
+      "status": "PENDING_QUALIFICATION"
+    },
+    {
+      "contract_id": "CTR-122-A",
+      "supplier_id": "SUP-122",
+      "valid_from": "2025-11-01",
+      "valid_until": "2026-10-31",
+      "status": "EXPIRED"
+    },
+    {
+      "contract_id": "CTR-115-A",
+      "supplier_id": "SUP-115",
+      "valid_from": "2026-01-01",
+      "valid_until": "2027-12-31",
+      "status": "ACTIVE"
+    },
+    {
+      "contract_id": "CTR-509-A",
+      "supplier_id": "SUP-509",
+      "valid_from": "2026-02-01",
+      "valid_until": "2027-01-31",
+      "status": "ACTIVE"
+    }
+  ],
+  "supplier_offers": [
+    {
+      "supplier_id": "SUP-204",
+      "component_id": "COMP-301",
+      "unit_price": 1.2,
+      "lead_time_days": 10,
+      "max_qty": 60000,
+      "expedite_fee": 0.0
+    },
+    {
+      "supplier_id": "SUP-311",
+      "component_id": "COMP-301",
+      "unit_price": 2.35,
+      "lead_time_days": 5,
+      "max_qty": 20000,
+      "expedite_fee": 1500.0
+    },
+    {
+      "supplier_id": "SUP-418",
+      "component_id": "COMP-301",
+      "unit_price": 1.38,
+      "lead_time_days": 4,
+      "max_qty": 30000,
+      "expedite_fee": 900.0
+    },
+    {
+      "supplier_id": "SUP-122",
+      "component_id": "COMP-301",
+      "unit_price": 1.5,
+      "lead_time_days": 6,
+      "max_qty": 15000,
+      "expedite_fee": 750.0
+    }
+  ],
+  "inventory": [
+    {
+      "warehouse_id": "WH-DAL",
+      "product_id": "PROD-301",
+      "on_hand": 42000,
+      "reserved": 42000,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-MEM",
+      "product_id": "PROD-301",
+      "on_hand": 6500,
+      "reserved": 1500,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-ATL",
+      "product_id": "PROD-301",
+      "on_hand": 2500,
+      "reserved": 0,
+      "safety_stock": 500
+    },
+    {
+      "warehouse_id": "WH-RNO",
+      "product_id": "PROD-301",
+      "on_hand": 4000,
+      "reserved": 3800,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-CHI",
+      "product_id": "PROD-301",
+      "on_hand": 0,
+      "reserved": 0,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-DAL",
+      "product_id": "PROD-302",
+      "on_hand": 13500,
+      "reserved": 200,
+      "safety_stock": 250
+    },
+    {
+      "warehouse_id": "WH-MEM",
+      "product_id": "PROD-302",
+      "on_hand": 3100,
+      "reserved": 600,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-ATL",
+      "product_id": "PROD-302",
+      "on_hand": 3500,
+      "reserved": 3300,
+      "safety_stock": 500
+    },
+    {
+      "warehouse_id": "WH-RNO",
+      "product_id": "PROD-302",
+      "on_hand": 6200,
+      "reserved": 2300,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-CHI",
+      "product_id": "PROD-302",
+      "on_hand": 9500,
+      "reserved": 200,
+      "safety_stock": 250
+    },
+    {
+      "warehouse_id": "WH-DAL",
+      "product_id": "PROD-303",
+      "on_hand": 2900,
+      "reserved": 2800,
+      "safety_stock": 500
+    },
+    {
+      "warehouse_id": "WH-MEM",
+      "product_id": "PROD-303",
+      "on_hand": 10500,
+      "reserved": 2300,
+      "safety_stock": 500
+    },
+    {
+      "warehouse_id": "WH-ATL",
+      "product_id": "PROD-303",
+      "on_hand": 10600,
+      "reserved": 7500,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-RNO",
+      "product_id": "PROD-303",
+      "on_hand": 12900,
+      "reserved": 12800,
+      "safety_stock": 500
+    },
+    {
+      "warehouse_id": "WH-CHI",
+      "product_id": "PROD-303",
+      "on_hand": 11200,
+      "reserved": 2500,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-DAL",
+      "product_id": "PROD-304",
+      "on_hand": 8500,
+      "reserved": 3400,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-MEM",
+      "product_id": "PROD-304",
+      "on_hand": 13700,
+      "reserved": 1100,
+      "safety_stock": 500
+    },
+    {
+      "warehouse_id": "WH-ATL",
+      "product_id": "PROD-304",
+      "on_hand": 6100,
+      "reserved": 500,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-RNO",
+      "product_id": "PROD-304",
+      "on_hand": 7700,
+      "reserved": 7300,
+      "safety_stock": 500
+    },
+    {
+      "warehouse_id": "WH-CHI",
+      "product_id": "PROD-304",
+      "on_hand": 5800,
+      "reserved": 2400,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-DAL",
+      "product_id": "PROD-305",
+      "on_hand": 14800,
+      "reserved": 5600,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-MEM",
+      "product_id": "PROD-305",
+      "on_hand": 1300,
+      "reserved": 1100,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-ATL",
+      "product_id": "PROD-305",
+      "on_hand": 2300,
+      "reserved": 1400,
+      "safety_stock": 0
+    },
+    {
+      "warehouse_id": "WH-RNO",
+      "product_id": "PROD-305",
+      "on_hand": 6800,
+      "reserved": 6100,
+      "safety_stock": 500
+    },
+    {
+      "warehouse_id": "WH-CHI",
+      "product_id": "PROD-305",
+      "on_hand": 8100,
+      "reserved": 7800,
+      "safety_stock": 250
+    }
+  ],
+  "lanes": [
+    {
+      "from_warehouse_id": "WH-MEM",
+      "to_warehouse_id": "WH-DAL",
+      "carrier": "Delta Freightways",
+      "mode": "LTL",
+      "cost_per_unit": 0.45,
+      "fixed_cost": 600.0,
+      "transit_days": 2,
+      "capacity_units": 12000,
+      "on_time_rate": 0.97
+    },
+    {
+      "from_warehouse_id": "WH-ATL",
+      "to_warehouse_id": "WH-DAL",
+      "carrier": "Peachline Logistics",
+      "mode": "LTL",
+      "cost_per_unit": 0.55,
+      "fixed_cost": 650.0,
+      "transit_days": 2,
+      "capacity_units": 8000,
+      "on_time_rate": 0.95
+    },
+    {
+      "from_warehouse_id": "WH-RNO",
+      "to_warehouse_id": "WH-DAL",
+      "carrier": "Sierra Express",
+      "mode": "FTL",
+      "cost_per_unit": 0.8,
+      "fixed_cost": 900.0,
+      "transit_days": 3,
+      "capacity_units": 20000,
+      "on_time_rate": 0.92
+    },
+    {
+      "from_warehouse_id": "WH-CHI",
+      "to_warehouse_id": "WH-DAL",
+      "carrier": "Prairie Haul",
+      "mode": "FTL",
+      "cost_per_unit": 0.6,
+      "fixed_cost": 800.0,
+      "transit_days": 3,
+      "capacity_units": 20000,
+      "on_time_rate": 0.96
+    },
+    {
+      "from_warehouse_id": "WH-DAL",
+      "to_warehouse_id": "WH-MEM",
+      "carrier": "Sierra Express",
+      "mode": "LTL",
+      "cost_per_unit": 0.36,
+      "fixed_cost": 750.0,
+      "transit_days": 2,
+      "capacity_units": 19000,
+      "on_time_rate": 0.91
+    },
+    {
+      "from_warehouse_id": "WH-DAL",
+      "to_warehouse_id": "WH-ATL",
+      "carrier": "Sierra Express",
+      "mode": "LTL",
+      "cost_per_unit": 0.59,
+      "fixed_cost": 750.0,
+      "transit_days": 2,
+      "capacity_units": 11000,
+      "on_time_rate": 0.88
+    },
+    {
+      "from_warehouse_id": "WH-DAL",
+      "to_warehouse_id": "WH-RNO",
+      "carrier": "Delta Freightways",
+      "mode": "FTL",
+      "cost_per_unit": 0.56,
+      "fixed_cost": 850.0,
+      "transit_days": 4,
+      "capacity_units": 8000,
+      "on_time_rate": 0.95
+    },
+    {
+      "from_warehouse_id": "WH-DAL",
+      "to_warehouse_id": "WH-CHI",
+      "carrier": "Delta Freightways",
+      "mode": "FTL",
+      "cost_per_unit": 0.58,
+      "fixed_cost": 950.0,
+      "transit_days": 4,
+      "capacity_units": 14000,
+      "on_time_rate": 0.92
+    },
+    {
+      "from_warehouse_id": "WH-MEM",
+      "to_warehouse_id": "WH-ATL",
+      "carrier": "Sierra Express",
+      "mode": "FTL",
+      "cost_per_unit": 0.78,
+      "fixed_cost": 950.0,
+      "transit_days": 1,
+      "capacity_units": 21000,
+      "on_time_rate": 0.94
+    },
+    {
+      "from_warehouse_id": "WH-MEM",
+      "to_warehouse_id": "WH-RNO",
+      "carrier": "Prairie Haul",
+      "mode": "LTL",
+      "cost_per_unit": 0.54,
+      "fixed_cost": 600.0,
+      "transit_days": 3,
+      "capacity_units": 13000,
+      "on_time_rate": 0.94
+    },
+    {
+      "from_warehouse_id": "WH-MEM",
+      "to_warehouse_id": "WH-CHI",
+      "carrier": "Delta Freightways",
+      "mode": "FTL",
+      "cost_per_unit": 0.76,
+      "fixed_cost": 400.0,
+      "transit_days": 2,
+      "capacity_units": 21000,
+      "on_time_rate": 0.94
+    },
+    {
+      "from_warehouse_id": "WH-ATL",
+      "to_warehouse_id": "WH-MEM",
+      "carrier": "Delta Freightways",
+      "mode": "LTL",
+      "cost_per_unit": 0.6,
+      "fixed_cost": 900.0,
+      "transit_days": 1,
+      "capacity_units": 18000,
+      "on_time_rate": 0.93
+    },
+    {
+      "from_warehouse_id": "WH-ATL",
+      "to_warehouse_id": "WH-RNO",
+      "carrier": "Sierra Express",
+      "mode": "LTL",
+      "cost_per_unit": 0.68,
+      "fixed_cost": 450.0,
+      "transit_days": 2,
+      "capacity_units": 19000,
+      "on_time_rate": 0.91
+    },
+    {
+      "from_warehouse_id": "WH-ATL",
+      "to_warehouse_id": "WH-CHI",
+      "carrier": "Prairie Haul",
+      "mode": "LTL",
+      "cost_per_unit": 0.76,
+      "fixed_cost": 500.0,
+      "transit_days": 1,
+      "capacity_units": 9000,
+      "on_time_rate": 0.9
+    },
+    {
+      "from_warehouse_id": "WH-RNO",
+      "to_warehouse_id": "WH-MEM",
+      "carrier": "Delta Freightways",
+      "mode": "FTL",
+      "cost_per_unit": 0.58,
+      "fixed_cost": 1150.0,
+      "transit_days": 4,
+      "capacity_units": 15000,
+      "on_time_rate": 0.95
+    },
+    {
+      "from_warehouse_id": "WH-RNO",
+      "to_warehouse_id": "WH-ATL",
+      "carrier": "Delta Freightways",
+      "mode": "LTL",
+      "cost_per_unit": 0.7,
+      "fixed_cost": 800.0,
+      "transit_days": 1,
+      "capacity_units": 7000,
+      "on_time_rate": 0.89
+    },
+    {
+      "from_warehouse_id": "WH-RNO",
+      "to_warehouse_id": "WH-CHI",
+      "carrier": "Prairie Haul",
+      "mode": "LTL",
+      "cost_per_unit": 0.83,
+      "fixed_cost": 950.0,
+      "transit_days": 2,
+      "capacity_units": 11000,
+      "on_time_rate": 0.91
+    },
+    {
+      "from_warehouse_id": "WH-CHI",
+      "to_warehouse_id": "WH-MEM",
+      "carrier": "Sierra Express",
+      "mode": "LTL",
+      "cost_per_unit": 0.75,
+      "fixed_cost": 1000.0,
+      "transit_days": 4,
+      "capacity_units": 14000,
+      "on_time_rate": 0.88
+    },
+    {
+      "from_warehouse_id": "WH-CHI",
+      "to_warehouse_id": "WH-ATL",
+      "carrier": "Prairie Haul",
+      "mode": "LTL",
+      "cost_per_unit": 0.77,
+      "fixed_cost": 800.0,
+      "transit_days": 1,
+      "capacity_units": 7000,
+      "on_time_rate": 0.89
+    },
+    {
+      "from_warehouse_id": "WH-CHI",
+      "to_warehouse_id": "WH-RNO",
+      "carrier": "Delta Freightways",
+      "mode": "FTL",
+      "cost_per_unit": 0.39,
+      "fixed_cost": 400.0,
+      "transit_days": 2,
+      "capacity_units": 17000,
+      "on_time_rate": 0.93
+    }
+  ],
+  "customers": [
+    {
+      "customer_id": "CUST-HARBOR",
+      "name": "Harborline Retail Group",
+      "service_tier": "STRATEGIC",
+      "sla_penalty_per_day": 2500.0,
+      "max_delay_days": 0
+    },
+    {
+      "customer_id": "CUST-PINE",
+      "name": "Pinecrest Home Stores",
+      "service_tier": "PREFERRED",
+      "sla_penalty_per_day": 800.0,
+      "max_delay_days": 3
+    },
+    {
+      "customer_id": "CUST-ORCH",
+      "name": "Orchard Lane Outfitters",
+      "service_tier": "STANDARD",
+      "sla_penalty_per_day": 250.0,
+      "max_delay_days": 7
+    }
+  ],
+  "sales_orders": [
+    {
+      "order_id": "ORD-1001",
+      "customer_id": "CUST-HARBOR",
+      "product_id": "PROD-301",
+      "quantity": 50000,
+      "unit_price": 5.0,
+      "unit_standard_cost": 3.6,
+      "ship_from_warehouse_id": "WH-DAL",
+      "need_by_date": "2026-12-18",
+      "status": "OPEN"
+    },
+    {
+      "order_id": "ORD-1002",
+      "customer_id": "CUST-HARBOR",
+      "product_id": "PROD-302",
+      "quantity": 4500,
+      "unit_price": 8.5,
+      "unit_standard_cost": 5.95,
+      "ship_from_warehouse_id": "WH-DAL",
+      "need_by_date": "2026-12-17",
+      "status": "OPEN"
+    },
+    {
+      "order_id": "ORD-1003",
+      "customer_id": "CUST-HARBOR",
+      "product_id": "PROD-303",
+      "quantity": 7500,
+      "unit_price": 12.0,
+      "unit_standard_cost": 8.1,
+      "ship_from_warehouse_id": "WH-MEM",
+      "need_by_date": "2026-12-26",
+      "status": "OPEN"
+    },
+    {
+      "order_id": "ORD-1004",
+      "customer_id": "CUST-PINE",
+      "product_id": "PROD-302",
+      "quantity": 7000,
+      "unit_price": 8.5,
+      "unit_standard_cost": 5.95,
+      "ship_from_warehouse_id": "WH-MEM",
+      "need_by_date": "2026-12-17",
+      "status": "OPEN"
+    },
+    {
+      "order_id": "ORD-1005",
+      "customer_id": "CUST-PINE",
+      "product_id": "PROD-303",
+      "quantity": 3500,
+      "unit_price": 12.0,
+      "unit_standard_cost": 8.1,
+      "ship_from_warehouse_id": "WH-DAL",
+      "need_by_date": "2026-12-13",
+      "status": "OPEN"
+    },
+    {
+      "order_id": "ORD-1006",
+      "customer_id": "CUST-ORCH",
+      "product_id": "PROD-302",
+      "quantity": 7500,
+      "unit_price": 8.5,
+      "unit_standard_cost": 5.95,
+      "ship_from_warehouse_id": "WH-CHI",
+      "need_by_date": "2026-12-14",
+      "status": "OPEN"
+    },
+    {
+      "order_id": "ORD-1007",
+      "customer_id": "CUST-ORCH",
+      "product_id": "PROD-303",
+      "quantity": 2500,
+      "unit_price": 12.0,
+      "unit_standard_cost": 8.1,
+      "ship_from_warehouse_id": "WH-RNO",
+      "need_by_date": "2026-12-19",
+      "status": "OPEN"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_id": "PO-10082",
+      "supplier_id": "SUP-204",
+      "component_id": "COMP-301",
+      "quantity": 8000,
+      "unit_price": 1.2,
+      "expected_delivery_date": "2026-12-15",
+      "revised_delivery_date": null,
+      "status": "OPEN",
+      "allocated_order_id": "ORD-1001",
+      "deliver_to_warehouse_id": "WH-DAL"
+    }
+  ]
+}

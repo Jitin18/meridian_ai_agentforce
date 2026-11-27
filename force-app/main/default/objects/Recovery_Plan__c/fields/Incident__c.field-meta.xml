@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Incident__c</fullName>
+    <label>Incident</label>
+    <referenceTo>Recovery_Incident__c</referenceTo>
+    <relationshipLabel>Recovery Plans</relationshipLabel>
+    <relationshipName>Recovery_Plans</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>
